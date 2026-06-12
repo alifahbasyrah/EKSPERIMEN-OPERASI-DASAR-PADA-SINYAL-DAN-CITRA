@@ -1,0 +1,121 @@
+========================================================================
+PROJECT: SISTEM PEMROSESAN SINYAL DISKRIT 1D, KOMPUTASI CITRA SPASIAL 2D,
+         DAN VALIDASI EKSPERIMENTAL PROPERTI KELINIERAN SISTEM LTI DISKRIT
+========================================================================
+
+1. JUDUL PROJECT
+----------------
+Analisis Komprehensif Operasi Sinyal 1D, Komputasi Citra Spasial 2D, 
+Uji Kelinieran Sistem Diskrit (Homogenitas & Additivitas), dan Analisis Kasus HOTS
+
+2. NAMA MAHASISWA
+-----------------
+* Nama Lengkap : [Isi Nama Lengkap Kamu]
+* NIM          : [Isi NIM Kamu]
+* Program Studi: Teknik Informatika
+* Instansi     : Universitas Jayakarta
+
+3. DESKRIPSI SINGKAT PROJECT
+----------------------------
+Project ini merupakan repositori praktikum komprehensif yang mengintegrasikan 
+implementasi pemrograman Python dengan analisis teoretis tingkat tinggi (HOTS) 
+dalam ranah Pemrosesan Sinyal Digital (DSP) dan Pengolahan Citra Digital (PCD).
+
+Project ini terbagi ke dalam tiga pilar eksperimen utama:
+* Bagian A (Operasi Sinyal 1D): Pembentukan sinyal sinusoidal periodik x1[n] 
+  dan sinyal delayed unit step x2[n], dilanjutkan dengan pemrosesan operasi 
+  dasar berupa penjumlahan sinyal (level shifting/DC offset), pergeseran 
+  indeks waktu diskrit, serta amplifikasi skalar (attenuation, normal, gain, 
+  dan fase inversi).
+* Bagian B (Operasi Citra 2D): Membaca properti spasial multi-channel gambar, 
+  mengatasi kegagalan struktural ukuran matriks (dimension mismatch) melalui 
+  teknik resizing, serta memanipulasi ruang gambar menggunakan penjumlahan 
+  saturasi, translasi koordinat afinitas, dan peningkatan kontras linear via 
+  grafik histogram warna.
+* Bagian C (Uji Kelinieran Sistem Diskrit): Pembuktian formal hukum superposisi 
+  melalui pengujian matematis dan komputasi terhadap Sifat Homogenitas 
+  (scaling property) dan Sifat Additivitas (superposition law) untuk memetakan 
+  secara presisi perbedaan fisis antara Sistem Linier T1(x) = 2x dan Sistem 
+  Non-Linier T2(x) = x^2.
+
+4. LIBRARY YANG DIGUNAKAN
+--------------------------
+Untuk menjalankan seluruh ekosistem notebook di repositori ini, diperlukan 
+pustaka-pustaka Python berikut:
+* NumPy (numpy): Komputasi saintifik, manipulasi array multidimensi, kalkulasi 
+  matriks sinyal, dan pengujian aljabar linear.
+* Matplotlib (matplotlib.pyplot): Visualisasi data grafik, plotting sinyal 
+  diskrit (stem plot), subplot komparasi, dan grafik distribusi kontras 
+  histogram warna.
+* OpenCV (cv2): Pustaka utama pemrosesan citra digital (membaca file gambar, 
+  konversi ruang warna BGR ke RGB, resizing dimensi spasial, penjumlahan 
+  saturasi via cv2.add, dan transformasi afinitas translasi menggunakan cv2.warpAffine).
+* Pandas (pandas): Penyusunan data tabular untuk visualisasi tabel komparasi 
+  hasil uji kelinieran sistem diskrit.
+
+5. CARA MENJALANKAN NOTEBOOK
+----------------------------
+### Prasyarat (Prerequisites)
+Pastikan Python versi 3.8 atau yang lebih baru sudah terpasang. Install seluruh 
+dependensi library menggunakan pip melalui terminal:
+
+pip install numpy matplotlib opencv-python pandas
+
+### Langkah Eksekusi (Execution Steps)
+1. Kloning Repositori: Unduh atau kloning repositori project ini ke direktori lokal Anda.
+2. Siapkan File Citra: Pastikan file gambar asli telah diletakkan di dalam folder root 
+   project atau sesuaikan path pemanggilan direktori pada fungsi cv2.imread().
+3. Jalankan Jupyter Notebook / Kaggle: Buka file notebook yang tersedia 
+   (operasi-sinyal-citra-1.ipynb atau operasi-sinyal-citra-3 (1).ipynb).
+4. Eksekusi Cell: Jalankan sel kode secara berurutan (Sequential) dari atas ke bawah 
+   (gunakan Shift + Enter) untuk menampilkan grafik plot dan tabel analisis.
+
+6. STRUKTUR FOLDER PROJECT
+--------------------------
+── .gitignore
+├── README.txt                                     <-- Berkas Dokumentasi Ini
+├── Laporan_Praktikum_Lengkap_Sinyal_Citra.docx    <-- Output Laporan Word Resmi
+├── operasi-sinyal-citra-1.ipynb                  <-- Notebook Eksperimen Sinyal 1D & Citra 2D
+├── operasi-sinyal-citra-3 (1).ipynb              <-- Notebook Eksperimen Uji Linier Sistem LTI
+├── gustavo-quepons-pF_2lrjWiJE-unsplash.jpg      <-- File Citra Asli 1
+└── robert-lukeman-_RBcxo9AU-U-unsplash.jpg       <-- File Citra Asli 2
+
+7. RINGKASAN HASIL EKSPERIMEN
+-----------------------------
+* A. Operasi Sinyal 1D: Berhasil memetakan sinyal sinus x1[n] dan delayed unit step 
+  x2[n]. Penggabungan y[n] = x1[n] + x2[n] mengakibatkan fenomena DC level shifting. 
+  Parameter k=-3 memicu time advance (geser kiri), k=4 memicu time delay (geser kanan). 
+  Amplifikasi skalar mengubah amplitudo puncak secara proporsional dan alpha=-1 
+  membalikkan fase gelombang 180 derajat.
+* B. Operasi Citra 2D: Perbedaan ukuran spasial diselesaikan lewat cv2.resize(). 
+  Operasi penjumlahan citra melahirkan efek overexposure akibat pembatasan komputasi 
+  saturation arithmetic (nilai mentok di angka 255). Translasi memicu munculnya area 
+  hitam biner 0 karena kehilangan data koordinat piksel asal. Perkalian skalar kontras 
+  yang terlalu tinggi memicu clipping distortion pada histogram warna.
+* C. Uji Kelinieran Sistem Diskrit: 
+  - Sistem T1(x) = 2x: Terbukti lolos uji homogenitas (T1(alpha*x) = alpha*T1(x)) 
+    dan uji additivitas (T1(x1+x2) = T1(x1)+T1(x2)). Matriks selisih bernilai nol 
+    mutlak [0, 0, 0, 0]. Sistem ini diklasifikasikan sebagai SISTEM LINIER.
+  - Sistem T2(x) = x^2: Gagal pada uji homogenitas (karena alpha^2 != alpha) dan 
+    gagal pada uji additivitas (karena memunculkan suku perkalian silang baru 2x1x2). 
+    Sistem ini diklasifikasikan sebagai SISTEM NON-LINIER.
+
+TABEL PERBANDINGAN SISTEM DISKRIT:
++-------------------+------------------+------------------+-------------------+
+| Persamaan Sistem  | Uji Homogenitas  | Uji Additivitas  | Klasifikasi Akhir |
++-------------------+------------------+------------------+-------------------+
+| T1(x) = 2x        | TERPENUHI        | TERPENUHI        | SISTEM LINIER     |
+| T2(x) = x^2       | GAGAL            | GAGAL            | SISTEM NON-LINIER |
++-------------------+------------------+------------------+-------------------+
+
+8. KESIMPULAN SINGKAT
+---------------------
+Eksperimen laboratorium digital ini membuktikan secara empiris bahwa operasi 
+dasar matematika aljabar linear merupakan instrumen inti yang mengendalikan 
+parameter fisik data pada sinyal audio 1D maupun matriks gambar 2D. 
+
+Dalam implementasi praktis berbasis komputer, karakteristik kelinieran teoretis 
+sistem sering kali rusak menjadi non-linier akibat adanya batasan arsitektur 
+perangkat keras, seperti operasi pembatas nilai (clipping/saturation threshold 
+pada format data 8-bit uint8) yang memotong nilai intensitas warna di angka 
+maksimum 255, sehingga mengakibatkan hilangnya detail informasi asli sinyal.
